@@ -1,0 +1,17 @@
+.seal {
+  position: relative;
+  display: block;
+  width: var(--seal-size, 44px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.seal img {
+  position: absolute;
+  width: 146%;
+  max-width: none;
+  height: auto;
+  left: -23.5%;
+  top: -23.5%;
+}

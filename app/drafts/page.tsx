@@ -30,7 +30,7 @@ export default function DraftPostsPage() {
           <h3><Link href={`/drafts/${post.slug}/`}>{post.title}</Link></h3>
           {post.description && <p>{post.description}</p>}
         </div>
-      </article>) : <div className="empty-state"><h3>No drafts here right now.</h3><p>The dragon is keeping this spot warm for the next idea. Check back soon!</p></div>}
+      </article>) : <div className="empty-state"><h3>No drafts here right now.</h3><p>A little space for the next idea. Check back soon!</p></div>}
     </section>
   </main>;
 }

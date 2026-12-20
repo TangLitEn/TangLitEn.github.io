@@ -114,9 +114,9 @@ export default function MailingList({ compact = false, embedded = false }: { com
       aria-labelledby="mailing-list-title"
     >
       <h2 id="mailing-list-title" className="ml-title">
-        Mailing list
+        Letters, occasionally.
       </h2>
-      <p className="ml-subtitle">Get updates when I ship new posts and projects.</p>
+      <p className="ml-subtitle">New notes and experiments, delivered now and then.</p>
       <form className="ml-form" onSubmit={handleSubmit}>
         <input
           id="mailing-email"

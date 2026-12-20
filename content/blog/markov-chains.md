@@ -5,6 +5,7 @@ tags: ["Mathematics", "Tools"]
 logo: "/post-logos/markov-chains.svg"
 description: "What a Markov chain reveals about a workflow—and a browser tool that turns pasted time and transition tables into a weighted graph."
 draft: false
+archived: true
 ---
 
 A time-spent dashboard tells us where attention accumulates. A transition graph asks a different question: **where do people go next?** Together, they can reveal the shape of a workflow: the routes people repeat, the places they return to, and the steps that deserve a closer look.

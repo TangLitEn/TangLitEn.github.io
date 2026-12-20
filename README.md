@@ -84,6 +84,7 @@ The settings at the top are YAML **front matter**. These fields are supported by
 | `image` | `image: "/blog/my-note/cover.jpg"` | No cover image. Used above the article and on its checkpoint entry. |
 | `logo` | `logo: "/post-logos/my-tool.svg"` | Square icon in the post list, article heading, and Posts marquee. Blog posts default to a notebook icon; checkpoint articles use their badge. |
 | `draft` | `draft: true` | Defaults to `false`: the post is included in the website. |
+| `archived` | `archived: true` | Blog only. Defaults to `false`. Keeps the original article URL and lists it at `/archive/`, while removing it from the homepage and search. |
 
 The Posts and About pages share a full-width strip beneath their introduction. Collections with fewer than eight unique items appear once as a static row; eight or more loop through the strip. The threshold is `MIN_MARQUEE_ITEMS` in `components/LogoMarquee.tsx`. Reduced-motion preferences always disable scrolling animation.
 
@@ -302,6 +303,10 @@ Wide tables scroll horizontally within the article. The current theme left-align
 
 ## Drafts and publishing
 
+To start a new chapter without deleting earlier writing, add `archived: true` to a published blog post. Archived posts retain their content, interactive tools, and original `/blog/<filename>/` URLs. They appear only in the archive, linked from the footer, and are excluded from the homepage and site search. Archive pages request `noindex` from search engines. Set `archived: false` or remove the field to return a post to the current notebook. `draft: true` takes precedence and excludes a post from the archive.
+
+The Markov chains and uniform plane waves posts are currently archived. New posts appear automatically on the homepage when published without the archive flag.
+
 ### Keep a post off the website
 
 Set:
@@ -487,9 +492,9 @@ Future changes in that repository are not synchronized automatically.
 | --- | --- |
 | Welcome and notebook sidebar | `app/page.tsx` |
 | About biography, notes, and page layout | `content/about.md`, `app/about/page.tsx`, and `components/AnnotatedContent.tsx` |
-| FAQ questions, answers, and layout | `data/faq.ts`, `app/faq/page.tsx`, and `app/faq/faq.module.css` |
 | Travel destinations, dated photos, and captions | `lib/travel.ts` and `content/travel/<country-code>.md` |
-| Shared portrait, Malaysia/Singapore flags, and bilingual motto on Posts and About | `components/ProfileSignature.tsx` and `components/ProfileSignature.module.css` |
+| Shared portrait, Malaysia/Singapore flags, and bilingual motto on Notes and About | `components/ProfileSignature.tsx` and `components/ProfileSignature.module.css` |
+| Shared Notes/About intro height, spacing, headings, and responsive layout | `components/PageIntro.tsx` and `components/PageIntro.module.css` |
 | Legacy checkpoint routes and badge story pages | `app/checkpoints/page.tsx` and `app/checkpoints/[badge]/page.tsx` |
 | Shared year-grouped timelines and URL filters | `components/PostIndex.tsx` |
 | Tag destination links | `lib/format.ts` |
@@ -497,13 +502,17 @@ Future changes in that repository are not synchronized automatically.
 | Email and social links | `data/contact.ts` |
 | Organization links | `data/organisations.ts` |
 | Header navigation and search | `components/NavBar.tsx` |
+| Footer links and the discreet draft notebook link | `components/Footer.tsx` and `components/Footer.module.css` |
 | Layout, typography, mobile rules | `styles/globals.css` |
 | Markdown rendering and custom syntax | `lib/posts.ts` |
 | Site title, description, and share metadata | `app/layout.tsx` |
+| Favicon, Apple touch icon, and installed app icons | `app/LIEN_seal.png`, `scripts/generate-icons.mjs`, and `public/manifest.json` |
 
-The header has Posts, About, and FAQ tabs, in that order. Edit FAQ questions and answers in `data/faq.ts`; each question expands when clicked. About includes the checkpoint stories as biography notes, closed by default. The old `/checkpoints/` and `/timeline/` routes forward to `/about/#biography`; existing `/blog/<slug>/` article URLs and individual badge pages remain available.
+The header has Notes and About tabs, in that order. Notes and About both show the portrait, Malaysia/Singapore flags, and bilingual motto. The small pencil in the footer opens the draft notebook. About includes the checkpoint stories as biography notes, closed by default. The old `/checkpoints/` and `/timeline/` routes forward to `/about/#biography`; existing `/blog/<slug>/` article URLs and individual badge pages remain available.
 
 Notebook tag links use `/?tag=Research#posts`; an optional `year` parameter combines with the tag filter. Checkpoint stories do not use tags.
+
+After replacing `app/LIEN_seal.png`, run `npm run generate:icons` to regenerate the favicon and all app icon sizes. The script preserves the seal artwork, trims its transparent margin, and adds padding for each icon format. Bump the icon version in `app/layout.tsx`, `public/manifest.json`, and `public/sw.js`, and the service worker cache name, when publishing replacement icons. Keep the manifest `id` stable so existing app installations retain their identity.
 
 ### Checkpoint badges
 

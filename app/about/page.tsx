@@ -32,10 +32,10 @@ export default function AboutPage() {
   const { html } = renderMarkdown(biography, getCheckpointNoteDefinitions());
   return (
     <main id="main-content" className="page about-page">
-      <PageIntro className="page-heading">
-          <p className="eyebrow">THE PERSON BEHIND THE NOTES</p>
+      <PageIntro>
+          <p className="eyebrow"><span className="chinese-label" lang="zh-Hans">关于</span> THE PERSON BEHIND THE NOTES</p>
           <h1>Hello, I’m Lit En<span className="accent">.</span></h1>
-          <p className="about-tagline">Analyse problems. Design solutions. Keep learning.</p>
+          <p>Analyse problems. Design solutions. Keep learning.</p>
       </PageIntro>
       <MarqueeSection title="Badges I’ve earned" label="Earned badges" expandLabel="See all badges" entries={badges.map((badge) => ({ id: badge.id, name: badge.name, image: badge.image }))}>
         <div className={badgeStyles.earnedCategories}>

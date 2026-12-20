@@ -17,6 +17,7 @@ export type PostMeta = {
   image?: string;
   logo?: string;
   checkpoint: boolean;
+  archived: boolean;
   badges: string[];
   readingMinutes: number;
 };
@@ -198,6 +199,7 @@ function getPostSources() {
 }
 
 export function getAllPostSlugs(): string[] {
+  // Archived posts keep their original routes; listings and search filter them.
   return getPostSources()
     .filter(({ fullPath }) => matter(fs.readFileSync(fullPath, "utf8")).data.draft !== true)
     .map(({ slug }) => slug);
@@ -209,7 +211,7 @@ export function getAllPostsMeta(): PostMeta[] {
   return all.sort((a, b) => normalizeDate(b.date).localeCompare(normalizeDate(a.date)));
 }
 
-// Drafts are discoverable only through the dragon's separate collection.
+// Drafts are discoverable only through their separate collection.
 // Keep the published slug list unchanged for search, badges, and blog routes.
 export function getDraftPostSlugs(): string[] {
   return getPostSources()
@@ -224,7 +226,11 @@ export function getDraftPostsMeta(): PostMeta[] {
 }
 
 export function getNotebookPostsMeta(): PostMeta[] {
-  return getAllPostsMeta().filter((post) => !post.checkpoint);
+  return getAllPostsMeta().filter((post) => !post.checkpoint && !post.archived);
+}
+
+export function getArchivedPostsMeta(): PostMeta[] {
+  return getAllPostsMeta().filter((post) => post.archived);
 }
 
 export function getCheckpointPostsMeta(): PostMeta[] {
@@ -232,7 +238,7 @@ export function getCheckpointPostsMeta(): PostMeta[] {
 }
 
 export function getSearchIndex(): SearchEntry[] {
-  return getAllPostsMeta().map((meta) => {
+  return getAllPostsMeta().filter((meta) => !meta.archived).map((meta) => {
     const { html } = getPostBySlug(meta.slug);
     return { ...meta, searchText: `${meta.title} ${meta.description} ${meta.tags.join(" ")} ${html.replace(/<[^>]*>/g, " ")}`.toLowerCase() };
   });
@@ -266,6 +272,7 @@ export function getPostBySlug(slug: string): RenderedPost & { meta: PostMeta } {
     image,
     logo,
     checkpoint: source.checkpoint,
+    archived: !source.checkpoint && data.archived === true,
     badges: source.checkpoint
       ? [...new Set((Array.isArray(data.badges) ? data.badges : typeof data.badges === "string" ? [data.badges] : []).map((badge: unknown) => String(badge).trim()).filter(Boolean))]
       : [],

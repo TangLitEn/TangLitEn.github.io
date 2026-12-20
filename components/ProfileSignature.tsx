@@ -6,9 +6,9 @@ const flags = [
   { code: "sg", label: "Singapore — Permanent resident" },
 ];
 
-export default function ProfileSignature() {
+export default function ProfileSignature({ className = "" }: { className?: string }) {
   return (
-    <figure className={styles.signature}>
+    <figure className={`${styles.signature} ${className}`}>
       <Image className={styles.avatar} src="/avatar.png" alt="Lit En" width={104} height={104} priority />
       <div className={styles.flags}>
         {flags.map((flag) => (

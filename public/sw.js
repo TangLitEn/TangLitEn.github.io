@@ -1,15 +1,15 @@
-const CACHE_NAME = "pwa-cache-v6-lien";
+const CACHE_NAME = "pwa-cache-v8-seal-icons";
 const CORE_ASSETS = [
   "/",
-  "/lien-logo.png",
   "/favicon.ico",
-  "/manifest.json?v=20260908-lien",
-  "/icon.png?v=20260908-lien",
-  "/apple-icon.png?v=20260908-lien",
-  "/icon-192.png?v=20260908-lien",
-  "/icon-512.png?v=20260908-lien",
-  "/icon-512-maskable.png?v=20260908-lien",
-  "/icon-180.png?v=20260908-lien"
+  "/favicon.ico?v=20261220-seal",
+  "/manifest.json?v=20261220-seal",
+  "/icon.png?v=20261220-seal",
+  "/apple-icon.png?v=20261220-seal",
+  "/icon-192.png?v=20261220-seal",
+  "/icon-512.png?v=20261220-seal",
+  "/icon-512-maskable.png?v=20261220-seal",
+  "/icon-180.png?v=20261220-seal"
 ];
 
 self.addEventListener("install", (event) => {

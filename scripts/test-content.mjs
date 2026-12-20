@@ -17,7 +17,7 @@ function loadPosts(root = process.cwd()) {
   vm.runInNewContext(compiled, { module: compiledModule, exports: compiledModule.exports, require: (id) => id === "./simulations" ? simulationModule.exports : require(id), process: { cwd: () => root }, console, URL, Date });
   return compiledModule.exports;
 }
-const { renderMarkdown, getAllPostsMeta, getPostBySlug, getNotebookPostsMeta, getCheckpointPostsMeta, getCheckpointNoteDefinitions } = loadPosts();
+const { renderMarkdown, getAllPostsMeta, getPostBySlug, getNotebookPostsMeta, getArchivedPostsMeta, getCheckpointPostsMeta, getCheckpointNoteDefinitions } = loadPosts();
 const note = renderMarkdown("## First\n\nA thought.[^one] Another reference.[^one]\n\n## First\n\n[^one]: My *personal* comment with a [source](https://example.com).\n    A continuation line.\n");
 assert.equal((note.html.match(/role="note"/g) ?? []).length, 1, "Repeated references must share a note");
 assert.match(note.html, /<button[^>]*data-note="sn-one"[^>]*aria-haspopup="dialog"/);
@@ -103,15 +103,18 @@ for (const slug of ["learnr", "mediatek", "tinkrr-life-optimization"]) {
   assert.ok(!loadPosts().getSearchIndex().some((post) => post.slug === slug), `${slug} is absent from search`);
 }
 const notebookPosts = getNotebookPostsMeta();
-const wavePost = notebookPosts.find((post) => post.slug === "uniform-plane-waves");
-assert.ok(wavePost, "The interactive wave post appears in the notebook");
-assert.ok(wavePost.tags.length > 0, "The wave post is discoverable by topic");
-assert.equal(getPostBySlug(wavePost.slug).blocks[1].type, "simulation", "The published wave post inserts its simulator after the introduction");
-assert.ok(loadPosts().getSearchIndex().find((post) => post.slug === wavePost.slug)?.searchText.includes("fresnel"), "The wave notes are searchable");
+const archivedPosts = getArchivedPostsMeta();
+assert.ok(notebookPosts.every((post) => !post.archived), "The current notebook excludes archived notes");
+for (const post of archivedPosts) {
+  assert.ok(loadPosts().getAllPostSlugs().includes(post.slug), `${post.slug} retains its existing blog route`);
+  assert.ok(!loadPosts().getSearchIndex().some((entry) => entry.slug === post.slug), `${post.slug} is absent from normal search`);
+  assert.ok(!loadPosts().getDraftPostSlugs().includes(post.slug), `${post.slug} does not become a draft`);
+}
+assert.equal(getPostBySlug("uniform-plane-waves").blocks[1].type, "simulation", "The archived wave post retains its simulator");
 const checkpointPosts = getCheckpointPostsMeta();
 assert.ok(notebookPosts.every((post) => !post.checkpoint), "Life checkpoints never enter the notebook");
 assert.ok(checkpointPosts.every((post) => post.checkpoint));
-assert.equal(notebookPosts.length + checkpointPosts.length, posts.length, "Each published entry belongs to exactly one collection");
+assert.equal(notebookPosts.length + archivedPosts.length + checkpointPosts.length, posts.length, "Each published entry belongs to exactly one collection");
 for (const post of posts) {
   assert.ok(getPostBySlug(post.slug).html.trim(), `${post.slug} renders`);
   assert.ok(post.readingMinutes >= 1);
@@ -130,6 +133,17 @@ try {
   assert.equal(published[0].tags.length, 1, "Tags are deduplicated");
   assert.equal(fixturePosts.getDraftPostSlugs().join(), "draft", "The hidden collection includes only drafts");
   assert.equal(fixturePosts.getDraftPostsMeta()[0].title, "Hidden", "Draft metadata is available to the hidden page");
+  fs.writeFileSync(path.join(fixture, "content/blog/earlier.md"), '---\ntitle: Earlier\narchived: true\ndate: "2025-01-01"\n---\nEarlier note');
+  assert.equal(fixturePosts.getArchivedPostsMeta().length, 1, "The archive discovers archived notes");
+  assert.ok(fixturePosts.getAllPostSlugs().includes("earlier"), "Archiving preserves the blog URL");
+  assert.equal(fixturePosts.getNotebookPostsMeta().length, 1, "Archived notes stay out of the current notebook");
+  assert.equal(fixturePosts.getSearchIndex().some((entry) => entry.slug === "earlier"), false, "Archived body text stays out of search");
+  fs.writeFileSync(path.join(fixture, "content/blog/earlier.md"), '---\narchived: false\n---\nRestored');
+  assert.equal(fixturePosts.getArchivedPostsMeta().length, 0, "A note can be restored from the archive");
+  assert.ok(fixturePosts.getNotebookPostsMeta().some((entry) => entry.slug === "earlier"), "Restoring a note returns it to the notebook");
+  fs.writeFileSync(path.join(fixture, "content/blog/earlier.md"), '---\narchived: true\ndraft: true\n---\nUnpublished');
+  assert.equal(fixturePosts.getArchivedPostsMeta().length, 0, "Drafts never leak into the archive");
+  fs.rmSync(path.join(fixture, "content/blog/earlier.md"));
   fs.mkdirSync(path.join(fixture, "content/checkpoints"));
   fs.writeFileSync(path.join(fixture, "content/checkpoints/milestone.md"), '---\ntitle: A milestone\ndate: "2020-01-01"\nbadges: ["Brains/NTU.png", "Brains/NTU.png"]\ntags: [Research]\n---\nA life checkpoint');
   assert.equal(fixturePosts.getNotebookPostsMeta().length, 1);

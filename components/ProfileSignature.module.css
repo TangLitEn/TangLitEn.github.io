@@ -1,17 +1,9 @@
-.header.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 60px;
-}
-.header > div { min-width: 0; }
-
 .signature {
   display: flex;
-  flex: 0 0 205px;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  justify-self: center;
+  gap: 10px;
   margin: 0;
 }
 .signature .avatar {
@@ -48,25 +40,21 @@
   0%, 100% { transform: rotateY(-3deg) skewY(0.3deg); }
   50% { transform: rotateY(3deg) skewY(-0.3deg); }
 }
-@media (max-width: 900px) {
-  .header.header { gap: 30px; }
-  .signature { flex-basis: 180px; }
-}
 @media (max-width: 680px) {
-  .header.header { align-items: flex-start; gap: 16px; }
-  .header.header h1 { font-size: clamp(28px, 7vw, 36px); }
-  .header.header :global(.eyebrow) { padding-right: 0; }
-  .signature { flex-basis: 84px; gap: 8px; margin-top: 28px; }
-  .signature .avatar { width: 64px; height: 64px; }
-  .flags { gap: 6px; }
+  .signature {
+    display: grid;
+    grid-template-columns: 64px auto;
+    grid-template-rows: auto auto;
+    justify-self: start;
+    gap: 6px 14px;
+  }
+  .signature .avatar { grid-column: 1; grid-row: 1 / -1; width: 64px; height: 64px; }
+  .flags { grid-column: 2; grid-row: 1; align-self: end; gap: 6px; }
   .flags img { width: 28px; height: 19.25px; }
-  .motto { font-size: 11px; letter-spacing: 1px; }
+  .motto { grid-column: 2; grid-row: 2; align-self: start; font-size: 11px; letter-spacing: 1px; text-align: left; }
   .translation { font-size: 10px; }
 }
 @media (max-width: 480px) {
-  .header.header { gap: 12px; }
-  .signature { flex-basis: 76px; }
-  .signature .avatar { width: 56px; height: 56px; }
   .flags img { width: 24px; height: 16.5px; }
   .motto { font-size: 10px; }
   .translation { font-size: 9px; }

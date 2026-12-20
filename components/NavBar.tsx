@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Seal from "./Seal";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { SearchEntry } from "../lib/posts";
@@ -78,19 +78,19 @@ export default function NavBar({ entries }: { entries: SearchEntry[] }) {
     entry.checkpoint && pathname.replace(/\/$/, "") === `/blog/${entry.slug}`
   );
   const links = [
-    { href: "/", label: "Posts", current: pathname === "/" || (pathname.startsWith("/blog/") && !isCheckpoint) },
-    { href: "/about/", label: "About", current: pathname.replace(/\/$/, "") === "/about" || pathname.startsWith("/checkpoints") || isCheckpoint },
-    { href: "/faq/", label: "FAQ", current: pathname.replace(/\/$/, "") === "/faq" },
+    { href: "/", label: "Notes", chinese: "随记", current: pathname === "/" || pathname.startsWith("/archive") || (pathname.startsWith("/blog/") && !isCheckpoint) },
+    { href: "/about/", label: "About", chinese: "关于", current: pathname.replace(/\/$/, "") === "/about" || pathname.startsWith("/checkpoints") || isCheckpoint },
   ];
 
   return (
     <header ref={header} className="site-header">
       <div className="header-inner">
         <Link href="/" className="wordmark" aria-label="Lit En home">
-          <Image src="/lien-logo.png" alt="LIEN" width={70} height={51} priority className={`${styles.logo} wordmark-logo`} />
+          <Seal className={styles.logo} priority />
+          <span className={styles.name}>Lit En<span lang="zh-Hans">个人随记</span></span>
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
-          {links.map(({ href, label, current }) => <Link key={href} href={href} aria-current={current ? "page" : undefined}>{label}</Link>)}
+          {links.map(({ href, label, chinese, current }) => <Link key={href} href={href} aria-current={current ? "page" : undefined}><span lang="zh-Hans" className={styles.navChinese}>{chinese}</span>{label}</Link>)}
         </nav>
         <div className={styles.tools}>
           <div className="header-search" ref={search} onBlur={(event) => {
@@ -98,7 +98,7 @@ export default function NavBar({ entries }: { entries: SearchEntry[] }) {
           }}>
             <div className="search-input-wrap">
               <span className="search-icon" aria-hidden="true" />
-              <input ref={input} type="search" placeholder="Search everything…" aria-label="Search posts and checkpoints"
+              <input ref={input} type="search" placeholder="Search the notebook…" aria-label="Search current posts and checkpoints"
                 role="combobox" aria-expanded={open && words.length > 0} aria-controls={open && words.length > 0 ? "search-results" : undefined} aria-autocomplete="list"
                 aria-activedescendant={open && active >= 0 ? `search-result-${active}` : undefined}
                 value={query} onFocus={() => setOpen(true)} onChange={(event) => { setQuery(event.target.value); setOpen(true); setActive(-1); }}
@@ -127,9 +127,6 @@ export default function NavBar({ entries }: { entries: SearchEntry[] }) {
               {!matches.length && <p className="search-hint">Try a topic, project, or a word from a post.</p>}
             </div>}
           </div>
-          <Link href="/drafts/" className={`${styles.logo} ${styles.dragon}`} aria-label="Discover draft posts" aria-current={pathname.startsWith("/drafts") ? "page" : undefined}>
-            <Image src="/dragon.png" alt="" width={96} height={96} />
-          </Link>
         </div>
       </div>
     </header>

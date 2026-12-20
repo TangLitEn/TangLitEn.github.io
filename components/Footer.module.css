@@ -1,0 +1,10 @@
+.draftLink {
+  justify-content: center;
+  min-width: 28px;
+  padding-inline: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+}
+.draftLink:hover,
+.draftLink:focus-visible { color: var(--accent); }
