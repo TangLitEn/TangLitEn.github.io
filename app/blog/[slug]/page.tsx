@@ -20,10 +20,10 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getPostBySlug(slug);
   const badge = post.meta.checkpoint ? getBadges([post.meta]).find((item) => item.checkpoints.includes(slug)) : undefined;
   return <main id="main-content" className="page article-page">
-    {post.meta.checkpoint ? <Link className="back-link" href="/about/#biography">
-      ← Back to About
-    </Link> : <PostBackLink slug={slug} fallback={post.meta.archived ? "/archive/" : "/#posts"} />}
-    {post.meta.archived && <aside className="archive-notice"><span>This note is from an earlier chapter.</span><Link href="/archive/">Browse the archive ↗</Link></aside>}
+    {post.meta.checkpoint || post.meta.archived ? <Link className="back-link" href={post.meta.checkpoint ? "/about/#biography" : "/#posts"}>
+      ← Back to {post.meta.checkpoint ? "About" : "Notes"}
+    </Link> : <PostBackLink slug={slug} />}
+    {post.meta.archived && <aside className="archive-notice">This note is from an earlier chapter.</aside>}
     <PostView post={{ meta: { ...post.meta, logo: post.meta.logo ?? badge?.image }, headings: post.headings }}><PostBody blocks={post.blocks} /></PostView>
   </main>;
 }

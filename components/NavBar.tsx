@@ -78,7 +78,7 @@ export default function NavBar({ entries }: { entries: SearchEntry[] }) {
     entry.checkpoint && pathname.replace(/\/$/, "") === `/blog/${entry.slug}`
   );
   const links = [
-    { href: "/", label: "Notes", chinese: "随记", current: pathname === "/" || pathname.startsWith("/archive") || (pathname.startsWith("/blog/") && !isCheckpoint) },
+    { href: "/", label: "Notes", chinese: "随记", current: pathname === "/" || (pathname.startsWith("/blog/") && !isCheckpoint) },
     { href: "/about/", label: "About", chinese: "关于", current: pathname.replace(/\/$/, "") === "/about" || pathname.startsWith("/checkpoints") || isCheckpoint },
   ];
 

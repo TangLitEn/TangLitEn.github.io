@@ -29,7 +29,7 @@ export default function PostView({ post, children }: { post: Post; children: Rea
     {post.headings.length > 1 && <details className="contents"><summary>On this page</summary><ol>{post.headings.map((heading) => <li key={heading.id} className={heading.depth === 3 ? "subheading" : ""}><a href={`#${heading.id}`}>{heading.text}</a></li>)}</ol></details>}
     {post.meta.image && <button type="button" className="article-cover" onClick={() => openImage(post.meta.image!, post.meta.title)} aria-label="Enlarge cover image"><Image src={post.meta.image} alt={post.meta.title} width={960} height={540} priority /></button>}
     <AnnotatedContent>{children}</AnnotatedContent>
-    <div className="article-end"><span>Thanks for reading.</span><Link href={post.meta.checkpoint ? "/about/#biography" : post.meta.archived ? "/archive/" : "/"}>{post.meta.checkpoint ? "More about me ↗" : post.meta.archived ? "More from the archive ↗" : "More from the notebook ↗"}</Link></div>
+    <div className="article-end"><span>Thanks for reading.</span><Link href={post.meta.checkpoint ? "/about/#biography" : "/"}>{post.meta.checkpoint ? "More about me ↗" : "More from the notebook ↗"}</Link></div>
     <Lightbox src={lightboxSrc} alt={lightboxAlt} onClose={() => setLightboxSrc(null)} />
   </>;
 }

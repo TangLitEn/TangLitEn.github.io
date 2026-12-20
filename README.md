@@ -84,7 +84,7 @@ The settings at the top are YAML **front matter**. These fields are supported by
 | `image` | `image: "/blog/my-note/cover.jpg"` | No cover image. Used above the article and on its checkpoint entry. |
 | `logo` | `logo: "/post-logos/my-tool.svg"` | Square icon in the post list, article heading, and Posts marquee. Blog posts default to a notebook icon; checkpoint articles use their badge. |
 | `draft` | `draft: true` | Defaults to `false`: the post is included in the website. |
-| `archived` | `archived: true` | Blog only. Defaults to `false`. Keeps the original article URL and lists it at `/archive/`, while removing it from the homepage and search. |
+| `archived` | `archived: true` | Blog only. Defaults to `false`. Keeps the original article URL while hiding it from the homepage and search. There is no public archive listing. |
 
 The Posts and About pages share a full-width strip beneath their introduction. Collections with fewer than eight unique items appear once as a static row; eight or more loop through the strip. The threshold is `MIN_MARQUEE_ITEMS` in `components/LogoMarquee.tsx`. Reduced-motion preferences always disable scrolling animation.
 
@@ -303,7 +303,7 @@ Wide tables scroll horizontally within the article. The current theme left-align
 
 ## Drafts and publishing
 
-To start a new chapter without deleting earlier writing, add `archived: true` to a published blog post. Archived posts retain their content, interactive tools, and original `/blog/<filename>/` URLs. They appear only in the archive, linked from the footer, and are excluded from the homepage and site search. Archive pages request `noindex` from search engines. Set `archived: false` or remove the field to return a post to the current notebook. `draft: true` takes precedence and excludes a post from the archive.
+To start a new chapter without deleting earlier writing, add `archived: true` to a published blog post. Archived posts retain their content, interactive tools, and original `/blog/<filename>/` URLs, but stay out of the homepage and site search. There is no public archive page or navigation link. Archived articles request `noindex` from search engines. Set `archived: false` or remove the field to return a post to the current notebook. `draft: true` takes precedence and removes the regular blog route.
 
 The Markov chains and uniform plane waves posts are currently archived. New posts appear automatically on the homepage when published without the archive flag.
 
@@ -315,7 +315,7 @@ Set:
 draft: true
 ```
 
-This excludes the post from Posts, Life checkpoints, tag pages, header search, and generated article routes. It is excluded in both development and production. There is no separate unlisted-but-accessible mode.
+This excludes the post from Posts, Life checkpoints, tag pages, header search, and generated article routes. It is excluded in both development and production. For an unlisted post that keeps its regular blog URL, use `archived: true` instead.
 
 To preview a draft as a webpage, temporarily set `draft: false` and visit its route locally. Change it back to `true` before publishing if it should stay hidden. You can always read a draft in your editor without changing the flag.
 

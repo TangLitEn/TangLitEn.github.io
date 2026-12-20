@@ -1,4 +1,4 @@
-const CACHE_NAME = "pwa-cache-v8-seal-icons";
+const CACHE_NAME = "pwa-cache-v9-no-archive";
 const CORE_ASSETS = [
   "/",
   "/favicon.ico",

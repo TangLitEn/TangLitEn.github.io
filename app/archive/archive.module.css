@@ -1,8 +1,0 @@
-.archive { border-top: 1px solid var(--border); }
-.year { display: grid; grid-template-columns: 75px minmax(0, 1fr); gap: 30px; padding-top: 35px; }
-.year > h2 { font-family: var(--serif); color: var(--accent); font-size: 27px; line-height: 1.2; }
-.entry { border-bottom: 1px solid var(--border); padding-bottom: 30px; margin-bottom: 30px; }
-.entry h3 { font-family: var(--serif); font-size: 26px; line-height: 1.35; margin: 11px 0; }
-.entry h3 span { color: var(--accent); font-size: 18px; white-space: nowrap; }
-.entry > p:last-child { color: var(--muted); font-size: 13px; line-height: 1.9; }
-@media (max-width: 680px) { .year { grid-template-columns: minmax(0, 1fr); gap: 22px; } .entry h3 { font-size: 24px; } }
